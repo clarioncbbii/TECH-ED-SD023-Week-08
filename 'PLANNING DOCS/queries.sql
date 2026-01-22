@@ -1,37 +1,41 @@
 --! This file is a reminder to submit:
 
 --* Schema visualiser screenshot 
-see './database-schema.jpg'
+see './database-schema.jpg' and './database-planning-OneToMany.png'
 
 --* SQL queries from your editor on Supabase
 
---TODO: Create table called 'recipes'
+--TODO: create anime table
 CREATE TABLE IF NOT EXISTS anime (
   id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
-  recipe_name VARCHAR,
-  ingredients VARCHAR,
-  recipe_time INT,
-  method TEXT,
-  image_link TEXT
+  anime_name VARCHAR,
+  studio VARCHAR,
+  year INT,
+  synopsis TEXT,
+  image_url TEXT
 );
 
--- --TODO: Seed table
--- INSERT INTO recipes (recipe_name, ingredients, recipe_time, method, image_link) VALUES 
--- ('Jollof rice', 'rice, tomatoes, onions, garlic', 120, 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi soluta quas obcaecati, et cupiditate aspernatur provident ratione aliquam fugit sunt officiis. Assumenda est iure maiores temporibus dolorum rerum explicabo deserunt?', 'https://static01.nyt.com/images/2024/08/07/multimedia/05FAMILY-REUNIONREX3-jollof-rice-kjhg/FAMILY-REUNIONREX3-jollof-rice-kjhg-mediumSquareAt3X.jpg'),
--- ('Egusi soup', 'egusi, spinach, scotch bonnet', 180, 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi soluta quas obcaecati, et cupiditate aspernatur provident ratione aliquam fugit sunt officiis. Assumenda est iure maiores temporibus dolorum rerum explicabo deserunt?', 'https://simshomekitchen.com/wp-content/uploads/2025/09/Egusi-in-a-bowl-with-assorted-meat.jpg'),
--- ('Puff puff', 'flour, sugar, butter, evaporated milk', 60, 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi soluta quas obcaecati, et cupiditate aspernatur provident ratione aliquam fugit sunt officiis. Assumenda est iure maiores temporibus dolorum rerum explicabo deserunt?', 'https://www.seriouseats.com/thmb/Nu0tR17GqQjiNALnk4WWKHAIlbI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/20220705-PuffPuffMaureen-Celestine-21-b365ebc25e3d4dde978c02c19cc5b2cd.JPG'),
--- ('Meat pie', 'beef mince, flour, butter, potato, carrot, onion', 90, 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi soluta quas obcaecati, et cupiditate aspernatur provident ratione aliquam fugit sunt officiis. Assumenda est iure maiores temporibus dolorum rerum explicabo deserunt?', 'https://www.dashofjazz.com/wp-content/uploads/2024/03/Dash-of-Jazz-Nigerian-Meat-Pies-18.jpg'),
--- ('Tomato stew', 'tomato, onion, scotch bonnet, oil, meat of choice', 150, 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi soluta quas obcaecati, et cupiditate aspernatur provident ratione aliquam fugit sunt officiis. Assumenda est iure maiores temporibus dolorum rerum explicabo deserunt?', 'https://www.myactivekitchen.com/wp-content/uploads/2019/05/nigerian-beef-stew_image_10.jpg'),
--- ('Goat pepper soup', 'pepper soup spice mix, stock cubes, goat/mutton', 150, 'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Quasi soluta quas obcaecati, et cupiditate aspernatur provident ratione aliquam fugit sunt officiis. Assumenda est iure maiores temporibus dolorum rerum explicabo deserunt?', 'https://canadabeef.ca/wp-content/uploads/2025/02/Nigerian-Beef-Pepper-Soup4-1030x773.jpg') RETURNING *
+-- insert anime data
+INSERT INTO anime (anime_name, studio, year, synopsis, image_url) VALUES 
+('Jujutsu Kaisen', 'MAPPA', 2021, 'Although born with tremendous power, Itadori Yuji lives a completely ordinary life. One day, to save a classmate, he eats a cursed finger, and now Ryomen Sukuna lives in Itadori’s soul. Guided by the Jujutsu Sorcerers, he joins the Tokyo Metropolitan Jujutsu Technical High School, an organization that fights the curses. Now begins the heroic tale of a boy who became a curse to end a curse.', 'https://a.storyblok.com/f/178900/1064x1596/f7d80cd739/85bff91a3d0bfdf40f279392677ae7081606251271_main.png/m/filters:quality(95)format(webp)'),
+('Dan Da Dan', 'Science Saru', 2024, 'DAN DA DAN is a supernatural action-comedy anime based on Yukinobu Tatsu’s hit manga, blending ghosts, aliens, and teenage romance. When high schooler Momo, who comes from a family of spirit mediums and scoffs at aliens, meets occult-obsessed Okarun, who believes in extraterrestrials, their rivalry leads them to confront real paranormal threats. Momo awakens her spiritual powers, while Okarun gains a cursed ability, forcing them to team up against yokai, UFOs, and otherworldly chaos.', 'https://a.storyblok.com/f/178900/4017x5680/24cddc5e39/dan-da-dan-base-assets-2x3.jpg/m/filters:quality(95)format(webp)'),
+('Fire Force', 'David Production', 2019, 'Tokyo is burning, and citizens are mysteriously suffering from spontaneous human combustion all throughout the city! Responsible for snuffing out this inferno is the Fire Force, and Shinra is ready to join their fight. Now, as part of Company 8, he’ll use his devil’s footprints to help keep the city from turning to ash! But his past and a burning secret behind the scenes could set everything ablaze.', 'https://a.storyblok.com/f/178900/1064x1596/7394dd442d/fire-force-season-3-key-art.png/m/filters:quality(95)format(webp)'),
+('Gachiakuta', 'Bones Film', 2025, 'In a floating city where the rich discard their waste—and people—Rudo is framed for murder and thrown into the Pit, where a hellscape of mutated trash beasts dwell. To survive, he must wield a new power and join the rogue Cleaners. Rudo doesn’t just aim to battle monsters, but the corrupt who cast him into Hell.', 'https://a.storyblok.com/f/178900/1064x1596/1fd33f9bbd/gachiakuta-key-visual.png/m/filters:quality(95)format(webp)')
 
--- --TODO: CREATE a new recipe ---> POST method 
--- INSERT INTO recipes (recipe_name, ingredients, recipe_time, method, image_link) VALUES ($1, $2, $3,$4, $5) RETURNING *, [recipe_name, ingredients, recipe_time, method, image_link]
 
--- --TODO: READ data in the table --> GET method ("/all-recipes")
--- SELECT recipe_name, ingredients, recipe_time, method, image_link FROM recipes;
+--TODO: create comments table
+CREATE TABLE IF NOT EXISTS comments (
+id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
+visitor_name VARCHAR(255),
+visitor_comment TEXT,
+anime_id INT,
+comments_id INT REFERENCES anime(id) -- foreign key is not generated; you need to add it!
+);
 
--- --TODO: READ data in the table --> GET method ("/all-recipes/:id")
--- SELECT recipe_name, ingredients, recipe_time, method, image_link FROM recipes WHERE id = $1
+-- insert comments data
+INSERT INTO comments (visitor_name, visitor_comment, anime_id, comments_id) VALUES 
+('Manny', 'Fantastic!',1,1), ('Tim','Awesome anime!',2,2), ('Bertie','Cool anime!',3,3) RETURNING *;
+$1
 
 
 

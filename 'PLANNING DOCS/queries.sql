@@ -22,21 +22,16 @@ INSERT INTO anime (anime_name, studio, year, synopsis, image_url) VALUES
 ('Fire Force', 'David Production', 2019, 'Tokyo is burning, and citizens are mysteriously suffering from spontaneous human combustion all throughout the city! Responsible for snuffing out this inferno is the Fire Force, and Shinra is ready to join their fight. Now, as part of Company 8, he’ll use his devil’s footprints to help keep the city from turning to ash! But his past and a burning secret behind the scenes could set everything ablaze.', 'https://a.storyblok.com/f/178900/1064x1596/7394dd442d/fire-force-season-3-key-art.png/m/filters:quality(95)format(webp)'),
 ('Gachiakuta', 'Bones Film', 2025, 'In a floating city where the rich discard their waste—and people—Rudo is framed for murder and thrown into the Pit, where a hellscape of mutated trash beasts dwell. To survive, he must wield a new power and join the rogue Cleaners. Rudo doesn’t just aim to battle monsters, but the corrupt who cast him into Hell.', 'https://a.storyblok.com/f/178900/1064x1596/1fd33f9bbd/gachiakuta-key-visual.png/m/filters:quality(95)format(webp)')
 
-
 --TODO: create comments table
 CREATE TABLE IF NOT EXISTS comments (
 id INT PRIMARY KEY GENERATED ALWAYS AS IDENTITY,
 visitor_name VARCHAR(255),
 visitor_comment TEXT,
-anime_id INT,
-comments_id INT REFERENCES anime(id) -- foreign key is not generated; you need to add it!
+anime_id INT REFERENCES anime(id) -- foreign key is not generated; you need to add it!
 );
 
 -- insert comments data
-INSERT INTO comments (visitor_name, visitor_comment, anime_id, comments_id) VALUES 
-('Manny', 'Fantastic!',1,1), ('Tim','Awesome anime!',2,2), ('Bertie','Cool anime!',3,3) RETURNING *;
-$1
-
-
+INSERT INTO comments (visitor_name, visitor_comment, anime_id) VALUES 
+('Manny', 'Fantastic!',1), ('Tim','Awesome anime!',2), ('Bertie','Cool anime!',3) RETURNING *;
 
 

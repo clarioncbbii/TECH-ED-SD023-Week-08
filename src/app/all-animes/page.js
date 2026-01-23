@@ -15,7 +15,6 @@ export default async function AllAnimesPage({ searchParams }) {
 
   //TODO: sort users in alphabetical order
   //*sorting logic --> this logic sorts our users in alphabetical order
-
   if (queryString.sort === "desc") {
     rows.sort((a, b) => {
       return b.anime_name.localeCompare(a.anime_name);
@@ -50,7 +49,7 @@ export default async function AllAnimesPage({ searchParams }) {
         return (
           <div key={anime.id}>
             <Link href={`/all-animes/${anime.id}`} className="text-blue-600">
-              {anime.anime_name} by {anime.studio} ({anime.year})
+              {anime.anime_name} ({anime.year}) by {anime.studio}
             </Link>
           </div>
         );

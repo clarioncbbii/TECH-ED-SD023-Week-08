@@ -2,7 +2,7 @@
 //! See data fetching demos from Monday/Tuesday (week 8)
 
 import Image from "next/image";
-// import AnimeCompilation from "@/../public/assets/anime-compilation.png";
+// import AnimeCompilation from "@/../public/assets/anime-compilation-home.png";
 
 export default function HomePage() {
   return (

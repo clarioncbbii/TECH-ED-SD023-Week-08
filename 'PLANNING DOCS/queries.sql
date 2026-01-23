@@ -34,4 +34,10 @@ anime_id INT REFERENCES anime(id) -- foreign key is not generated; you need to a
 INSERT INTO comments (visitor_name, visitor_comment, anime_id) VALUES 
 ('Manny', 'Fantastic!',1), ('Tim','Awesome anime!',2), ('Bertie','Cool anime!',3) RETURNING *;
 
+-- ================================================================ --
 
+-- select everything from rollercoasters
+SELECT * FROM rollercoasters
+
+-- select everything from rollercoasters with specific id
+SELECT * FROM rollercoasters WHERE id = 1

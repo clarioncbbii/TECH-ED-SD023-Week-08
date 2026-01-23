@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { db } from "@/utils/dbConnection.js";
+import CommentsForm from "@/components/CommentsForm";
 
 //TODO: Render each post individually and the comments related to it
 //* You can organise this page in the way that works for you (components, separating concerns, having all code in here...)
@@ -35,6 +36,8 @@ export default async function AnimeIdPage({ params }) {
         height={720}
         width={720}
       />
+
+      <CommentsForm />
     </>
   );
 }

@@ -1,9 +1,9 @@
 //dynamic route --> "/posts/:postId"
 
-import Link from "next/link";
 import Image from "next/image";
 import { db } from "@/utils/dbConnection.js";
 import CommentsForm from "@/components/CommentsForm";
+import CommentsDisplay from "@/components/CommentsDisplay";
 
 //TODO: Render each post individually and the comments related to it
 //* You can organise this page in the way that works for you (components, separating concerns, having all code in here...)
@@ -38,6 +38,8 @@ export default async function AnimeIdPage({ params }) {
       />
 
       <CommentsForm />
+      {/* we pass the prop in the place we declare it to the component we want it to be used by */}
+      <CommentsDisplay animeId={animeId} />
     </>
   );
 }

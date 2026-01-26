@@ -1,62 +1,77 @@
-// //static route --> "/all-anime"
+//static route --> "/all-anime"
 
-// import Link from "next/link";
-// import { db } from "@/utils/dbConnection.js";
-// import Image from "next/image";
-// import AnimeCompilationAllAnimes from "@/../public/assets/anime-compilation-allAnimes.png";
+import Link from "next/link";
+import { db } from "@/utils/dbConnection.js";
+import DeleteButton from "./DeleteButton";
 
-// //TODO: Render a list of all comments
-// export default async function AllAnimesPage({ searchParams }) {
-//   //*searchParams is async
-//   const queryString = await searchParams;
-//   //no use of useEffect or state, as we are in the server - these are client-side
-//   const { rows } = await db.query(`SELECT * FROM anime`);
-//   console.log(rows);
+//TODO: Render a list of all comments
+export default async function CommentsDisplay({ searchParams, animeId }) {
+  //*searchParams is async
+  const queryString = (await searchParams) || "newest";
 
-//   //TODO: sort users in alphabetical order
-//   //*sorting logic --> this logic sorts our users in alphabetical order
-//   if (queryString.sort === "desc") {
-//     rows.sort((a, b) => {
-//       return b.anime_name.localeCompare(a.anime_name);
-//     });
-//   } else if (queryString.sort === "asc") {
-//     rows.sort((a, b) => {
-//       return a.anime_name.localeCompare(b.anime_name);
-//     });
-//   }
+  const { rows } = await db.query(
+    `SELECT * FROM comments WHERE anime_id = $1`,
+    [animeId],
+  );
+  console.log(rows);
 
-//   return (
-//     <>
-//       <div>
-//         <Image
-//           src={AnimeCompilationAllAnimes}
-//           alt={"Anime compilation poster"}
-//           height={720}
-//           width={720}
-//           placeholder="blur"
-//         />
-//       </div>
-//       {/* ====================================================================================== */}
-//       <h1>ALL ANIMES</h1>{" "}
-//       <Link className="text-purple-600" href={"/all-animes?sort=asc"}>
-//         ASC
-//       </Link>{" "}
-//       <Link className="text-purple-600" href={"/all-animes?sort=desc"}>
-//         DESC
-//       </Link>{" "}
-//       {/* ====================================================================================== */}
-//       {rows.map((anime) => {
-//         return (
-//           <div key={anime.id}>
-//             <Link href={`/all-animes/${anime.id}`} className="text-blue-600">
-//               {anime.anime_name} ({anime.year}) by {anime.studio}
-//             </Link>
-//           </div>
-//         );
-//       })}
-//     </>
-//   );
-// }
+  //! NOTESFOR FINISHING DELETE BUTTON:
+  // have a component tree to know where things are nested and where its parents are
+  // the goal is to get to the comment id for deletion
+  //find where that information is located, before adding it to delete query
 
-//! NEST DELETE BUTTON HERE
-//   <DeleteButton />
+  const { commentId } = rows[0].id;
+
+  //TODO: sort users from oldest to newest order
+  //*sorting logic for comments not entirely working
+  // if (queryString.sort === "newest") {
+  //   rows.sort((a, b) => {
+  //     return b.id - a.id;
+  //   });
+  // } else if (queryString.sort === "oldest") {
+  //   rows.sort((a, b) => {
+  //     return a.id - b.id;
+  //   });
+  // }
+
+  async function deleteFunction() {
+    "use server";
+
+    const { rows } = await db.query(`DELETE FROM comments WHERE id = $1`, [
+      commentId,
+    ]);
+    console.log(rows);
+  }
+
+  return (
+    <>
+      <h1>COMMENTS</h1>
+
+      <Link
+        className="text-purple-600"
+        href={`/all-animes/${animeId}?sort=oldest`}
+      >
+        OLDEST FIRST
+      </Link>
+
+      <Link
+        className="text-purple-600"
+        href={`/all-animes/${animeId}?sort=newest`}
+      >
+        NEWEST FIRST
+      </Link>
+
+      {/* ====================================================================================== */}
+
+      {rows.map((comment, index) => {
+        return (
+          <div key={index}>
+            <p> {comment.visitor_name} </p>
+            <p> {comment.visitor_comment} </p>
+            <DeleteButton onDelete={deleteFunction} />
+          </div>
+        );
+      })}
+    </>
+  );
+}
